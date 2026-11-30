@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a1119">
-  <title>Harrison’s Market Board</title>
+  <title>Market Watch</title>
   <style>
     :root { color-scheme: dark; font-family: Arial, Helvetica, sans-serif; }
     * { box-sizing: border-box; }
@@ -16,20 +16,10 @@
       padding: clamp(12px, 2vw, 28px);
       background: radial-gradient(ellipse at top left, #162c3b, #0a1119 65%);
     }
-    header, section { max-width: 1400px; margin: 0 auto 12px; }
-    header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px 16px;
-    }
-    h1, h2 { margin: 0; }
-    h1 { font-size: clamp(23px, 3.5vw, 42px); letter-spacing: -.035em; }
-    .benchmark { width: min(100%, 245px); }
-    .grid { display: grid; gap: 8px; }
-    .stocks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .funds { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    section { max-width: 1400px; margin: 0 auto 12px; }
+    .benchmark-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .grid { display: grid; gap: 12px; grid-auto-rows: 1fr; }
+    .stocks, .funds { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .card {
       min-width: 0;
       padding: 8px 10px 4px;
@@ -62,22 +52,17 @@
     }
     .keep-awake.is-active { opacity: 0; pointer-events: none; }
     @media (max-width: 670px) {
-      .stocks, .funds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stocks, .funds, .benchmark-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 420px) {
-      .stocks, .funds { grid-template-columns: 1fr; }
+      .stocks, .funds, .benchmark-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid, .benchmark-row { gap: 8px; }
+      .card { padding-inline: 6px; }
     }
   </style>
 </head>
 <body>
   <main class="board">
-    <header>
-      <h1>Harrison’s Market Board</h1>
-      <div class="benchmark card">
-        <h2>S&amp;P 500 benchmark</h2>
-        <div class="quote" data-symbol="FOREXCOM:SPXUSD"></div>
-      </div>
-    </header>
     <section class="grid stocks" aria-label="Stocks">
       <article class="card" aria-label="Palantir">
         <h2>Palantir</h2>
@@ -103,6 +88,14 @@
         <h2>Vistra</h2>
         <div class="quote" data-symbol="NYSE:VST"></div>
       </article>
+      <article class="card" aria-label="Anthropic">
+        <h2>Anthropic</h2>
+        <div class="quote" data-symbol="NASDAQ:ANT"></div>
+      </article>
+      <article class="card" aria-label="Tesla">
+        <h2>Tesla</h2>
+        <div class="quote" data-symbol="NASDAQ:TSLA"></div>
+      </article>
     </section>
     <section aria-labelledby="funds-heading">
       <h2 class="section-label" id="funds-heading">Mutual funds</h2>
@@ -123,6 +116,12 @@
         <h2>Growth Fund of America</h2>
         <a class="fund-link" href="https://www.tradingview.com/symbols/NASDAQ-GFAFX/" target="_blank" rel="noopener">GFAFX · View latest close</a>
       </article>
+      </div>
+    </section>
+    <section class="benchmark-row" aria-label="Market benchmark">
+      <div class="benchmark card">
+        <h2>S&amp;P 500 benchmark</h2>
+        <div class="quote" data-symbol="FOREXCOM:SPXUSD"></div>
       </div>
     </section>
   </main>
