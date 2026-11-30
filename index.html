@@ -2,69 +2,47 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-  <meta name="theme-color" content="#07090c">
-  <title>Harrison's Market Board</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1119">
+  <title>Harrison’s Market Board</title>
   <style>
-    :root {
-      color-scheme: dark;
-      --bg: #07090c;
-      --panel: #0b0f14;
-      --line: #263142;
-      --text: #f4f7fb;
-      --muted: #9eabba;
-      --green: #4df08a;
-    }
+    :root { color-scheme: dark; font-family: Arial, Helvetica, sans-serif; }
     * { box-sizing: border-box; }
-    html, body { width: 100%; min-height: 100%; margin: 0; }
-    html { overflow-y: auto; }
-    body { min-height: calc(100% + 96px); }
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: "Arial Narrow", "Roboto Condensed", Arial, Helvetica, sans-serif;
-    }
+    body { margin: 0; background: #0a1119; color: #f3f7fb; }
     .board {
       position: sticky;
       top: 0;
-      display: grid;
-      grid-template-rows: 46px minmax(0, 1fr);
-      width: 100%;
-      height: 100vh;
-      min-height: 320px;
-      background:
-        radial-gradient(circle at 18% 0%, rgba(77,240,138,.08), transparent 30%),
-        var(--bg);
+      min-height: 100vh;
+      padding: clamp(12px, 2vw, 28px);
+      background: radial-gradient(ellipse at top left, #162c3b, #0a1119 65%);
     }
+    header, section { max-width: 1400px; margin: 0 auto 12px; }
     header {
-      z-index: 3;
       display: flex;
-      align-items: center;
+      flex-wrap: wrap;
       justify-content: space-between;
-      padding: 0 14px;
-      border-bottom: 1px solid var(--line);
-      background: rgba(7,9,12,.96);
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: .13em;
+      align-items: center;
+      gap: 6px 16px;
     }
-    .brand, .status { display: flex; align-items: center; gap: 8px; }
-    .brand { color: #edf5ff; font-size: 13px; }
-    .status strong { color: var(--green); }
-    .dot {
-      width: 7px; height: 7px; border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 10px rgba(77,240,138,.8);
-      animation: pulse 2.2s ease-in-out infinite;
+    h1, h2 { margin: 0; }
+    h1 { font-size: clamp(23px, 3.5vw, 42px); letter-spacing: -.035em; }
+    .benchmark { width: min(100%, 245px); }
+    .grid { display: grid; gap: 8px; }
+    .stocks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .funds { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .card {
+      min-width: 0;
+      padding: 8px 10px 4px;
+      border: 1px solid #2d4354;
+      border-radius: 10px;
+      background: #111e2a;
     }
-    .divider { width: 1px; height: 12px; background: #334054; }
-    .ticker, .heatmap { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
-    .ticker { border-bottom: 1px solid var(--line); background: var(--panel); }
-    .heatmap { padding: 0; background: var(--panel); }
-    .tradingview-widget-container,
-    .tradingview-widget-container__widget,
-    iframe { width: 100% !important; height: 100% !important; }
+    .card h2 { font-size: clamp(14px, 2vw, 26px); line-height: 1.18; }
+    .funds h2 { font-size: clamp(12px, 1.45vw, 18px); }
+    .benchmark h2 { font-size: 14px; }
+    .section-label { margin-bottom: 6px; font-size: 14px; color: #a9c6da; }
+    .quote { height: 62px; }
+    .quote iframe { display: block; width: 100%; height: 100%; border: 0; }
     .scroll-buffer { height: 96px; pointer-events: none; }
     .keep-awake {
       position: fixed;
@@ -82,94 +60,102 @@
       transition: opacity .4s ease;
     }
     .keep-awake.is-active { opacity: 0; pointer-events: none; }
-    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .45; } }
-    @media (max-height: 400px) {
-      .board { grid-template-rows: 42px minmax(0, 1fr); }
-      header { padding: 0 10px; font-size: 11px; }
+    @media (max-width: 670px) {
+      .stocks, .funds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-    @media (max-width: 520px) { .desktop-status { display: none; } }
-    @media (prefers-reduced-motion: reduce) { .dot { animation: none; } }
+    @media (max-width: 420px) {
+      .stocks, .funds { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
   <main class="board">
-    <section class="ticker" aria-label="Live ticker tape">
-      <div id="ticker-widget" class="tradingview-widget-container"></div>
+    <header>
+      <h1>Harrison’s Market Board</h1>
+      <div class="benchmark card">
+        <h2>S&amp;P 500 benchmark</h2>
+        <div class="quote" data-symbol="FOREXCOM:SPXUSD"></div>
+      </div>
+    </header>
+    <section class="grid stocks" aria-label="Stocks">
+      <article class="card" aria-label="Palantir">
+        <h2>Palantir</h2>
+        <div class="quote" data-symbol="NASDAQ:PLTR"></div>
+      </article>
+      <article class="card" aria-label="Alphabet (Google)">
+        <h2>Alphabet (Google)</h2>
+        <div class="quote" data-symbol="NASDAQ:GOOGL"></div>
+      </article>
+      <article class="card" aria-label="Amazon">
+        <h2>Amazon</h2>
+        <div class="quote" data-symbol="NASDAQ:AMZN"></div>
+      </article>
+      <article class="card" aria-label="Apple">
+        <h2>Apple</h2>
+        <div class="quote" data-symbol="NASDAQ:AAPL"></div>
+      </article>
+      <article class="card" aria-label="Meta">
+        <h2>Meta</h2>
+        <div class="quote" data-symbol="NASDAQ:META"></div>
+      </article>
+      <article class="card" aria-label="Vistra">
+        <h2>Vistra</h2>
+        <div class="quote" data-symbol="NYSE:VST"></div>
+      </article>
     </section>
-
-    <section class="heatmap" aria-label="Today’s U.S. ETF market heatmap">
-      <div id="heatmap-widget" class="tradingview-widget-container"></div>
+    <section aria-labelledby="funds-heading">
+      <h2 class="section-label" id="funds-heading">Mutual funds · Latest close</h2>
+      <div class="grid funds">
+      <article class="card" aria-label="American Balanced">
+        <h2>American Balanced</h2>
+        <div class="quote" data-symbol="NASDAQ:BALFX"></div>
+      </article>
+      <article class="card" aria-label="Capital Appreciation">
+        <h2>Capital Appreciation</h2>
+        <div class="quote" data-symbol="NASDAQ:PRWCX"></div>
+      </article>
+      <article class="card" aria-label="EuroPacific Growth">
+        <h2>EuroPacific Growth</h2>
+        <div class="quote" data-symbol="NASDAQ:AEGFX"></div>
+      </article>
+      <article class="card" aria-label="Growth Fund of America">
+        <h2>Growth Fund of America</h2>
+        <div class="quote" data-symbol="NASDAQ:GFAFX"></div>
+      </article>
+      </div>
     </section>
   </main>
   <script>
     (() => {
-      const tickerConfig = {
-        symbols: [
-          { proName: "FOREXCOM:SPXUSD", title: "S&P 500" },
-          { proName: "FOREXCOM:NSXUSD", title: "NASDAQ 100" },
-          { proName: "FOREXCOM:DJI", title: "DOW 30" },
-          { proName: "AMEX:IWM", title: "SMALL CAPS" },
-          { proName: "AMEX:VXX", title: "VOLATILITY" },
-          { proName: "NASDAQ:IEF", title: "US BONDS" },
-          { proName: "AMEX:USO", title: "OIL" },
-          { proName: "AMEX:GLD", title: "GOLD" }
-        ],
-        showSymbolLogo: false,
-        isTransparent: true,
-        displayMode: "adaptive",
-        colorTheme: "dark",
-        locale: "en"
-      };
+      const quotes = document.querySelectorAll(".quote[data-symbol]");
+      const source = "https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js";
 
-      const heatmapConfig = {
-        dataSource: "AllUSEtf",
-        blockSize: "volume",
-        blockColor: "change",
-        grouping: "asset_class",
-        locale: "en",
-        symbolUrl: "",
-        colorTheme: "dark",
-        hasTopBar: false,
-        isDataSetEnabled: false,
-        isZoomEnabled: true,
-        hasSymbolTooltip: true,
-        isMonoSize: false,
-        width: "100%",
-        height: "100%"
-      };
+      function refreshQuotes() {
+        quotes.forEach(host => {
+          const container = document.createElement("div");
+          container.className = "tradingview-widget-container";
+          const widget = document.createElement("div");
+          widget.className = "tradingview-widget-container__widget";
 
-      function mountWidget(id, source, config) {
-        const host = document.getElementById(id);
-        host.textContent = "";
-
-        const widget = document.createElement("div");
-        widget.className = "tradingview-widget-container__widget";
-        host.appendChild(widget);
-
-        const script = document.createElement("script");
-        script.src = source + "?fresh=" + Date.now();
-        script.async = true;
-        script.textContent = JSON.stringify(config);
-        host.appendChild(script);
+          const script = document.createElement("script");
+          script.src = source;
+          script.async = true;
+          script.textContent = JSON.stringify({
+            symbol: host.dataset.symbol,
+            width: "100%",
+            colorTheme: "dark",
+            isTransparent: true,
+            locale: "en"
+          });
+          container.append(widget, script);
+          host.replaceChildren(container);
+        });
       }
 
-      function refreshMarketWidgets() {
-        mountWidget(
-          "ticker-widget",
-          "https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js",
-          tickerConfig
-        );
-        mountWidget(
-          "heatmap-widget",
-          "https://s3.tradingview.com/external-embedding/embed-widget-etf-heatmap.js",
-          heatmapConfig
-        );
-      }
-
-      refreshMarketWidgets();
-      setInterval(refreshMarketWidgets, 5 * 60 * 1000);
+      refreshQuotes();
+      setInterval(refreshQuotes, 5 * 60 * 1000);
       document.addEventListener("visibilitychange", () => {
-        if (!document.hidden) refreshMarketWidgets();
+        if (!document.hidden) refreshQuotes();
       });
     })();
   </script>
