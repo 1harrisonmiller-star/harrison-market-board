@@ -39,6 +39,7 @@
     }
     .card h2 { font-size: clamp(14px, 2vw, 26px); line-height: 1.18; }
     .funds h2 { font-size: clamp(12px, 1.45vw, 18px); }
+    .fund-link { display: block; margin: 8px 0; color: #9bdcfb; font-size: 14px; }
     .benchmark h2 { font-size: 14px; }
     .section-label { margin-bottom: 6px; font-size: 14px; color: #a9c6da; }
     .quote { height: 62px; }
@@ -104,23 +105,23 @@
       </article>
     </section>
     <section aria-labelledby="funds-heading">
-      <h2 class="section-label" id="funds-heading">Mutual funds · Latest close</h2>
+      <h2 class="section-label" id="funds-heading">Mutual funds</h2>
       <div class="grid funds">
       <article class="card" aria-label="American Balanced">
         <h2>American Balanced</h2>
-        <div class="quote" data-symbol="NASDAQ:BALFX"></div>
+        <a class="fund-link" href="https://www.tradingview.com/symbols/NASDAQ-BALFX/" target="_blank" rel="noopener">BALFX · View latest close</a>
       </article>
       <article class="card" aria-label="Capital Appreciation">
         <h2>Capital Appreciation</h2>
-        <div class="quote" data-symbol="NASDAQ:PRWCX"></div>
+        <a class="fund-link" href="https://www.tradingview.com/symbols/NASDAQ-PRWCX/" target="_blank" rel="noopener">PRWCX · View latest close</a>
       </article>
       <article class="card" aria-label="EuroPacific Growth">
         <h2>EuroPacific Growth</h2>
-        <div class="quote" data-symbol="NASDAQ:AEGFX"></div>
+        <a class="fund-link" href="https://www.tradingview.com/symbols/NASDAQ-AEGFX/" target="_blank" rel="noopener">AEGFX · View latest close</a>
       </article>
       <article class="card" aria-label="Growth Fund of America">
         <h2>Growth Fund of America</h2>
-        <div class="quote" data-symbol="NASDAQ:GFAFX"></div>
+        <a class="fund-link" href="https://www.tradingview.com/symbols/NASDAQ-GFAFX/" target="_blank" rel="noopener">GFAFX · View latest close</a>
       </article>
       </div>
     </section>
@@ -144,7 +145,7 @@
             symbol: host.dataset.symbol,
             width: "100%",
             colorTheme: "dark",
-            isTransparent: true,
+            isTransparent: false,
             locale: "en"
           });
           container.append(widget, script);
